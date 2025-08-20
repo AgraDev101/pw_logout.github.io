@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+            crossorigin="anonymous"
+        />
+        <title>Document</title>
+    </head>
+    <body>
+        <div class="container-xl">
+            <br />
+            <h1 class="display-6 text-center">Logout Time Calculator</h1>
+            <section
+                class="shadow border p-3 mb-5 bg-body-tertiary rounded"
+                style="max-width: 250px; margin: 40px auto; text-align: center"
+            >
+                <label class="form-label">Enter Login Time:</label>
+                <input
+                    style="font-size: 18px; font-weight: 600;"
+                    class="shadow-sm ps-3 pe-3 mb-3 bg-body-tertiary rounded border"
+                    id="time"
+                    type="time"
+                    step="2"
+                />
+                <button class="btn-sm btn-primary btn" id="btn">
+                    Get Logout Time
+                </button>
+                <h6 id="msg" style="display: none;" class="mt-2">Your Logout Time is:</h6>
+                <h5 class="" id="op"></h5>
+            </section>
+        </div>
+        <script>
+            function subtractHours(timeStr, hoursToSubtract) {
+                // Split input into parts
+                let [hh, mm, ss] = timeStr.split(":").map(Number);
+
+                // Create a Date object for today with given time
+                let date = new Date();
+                date.setHours(hh, mm, ss, 0);
+
+                // Subtract hours
+                date.setMinutes(date.getMinutes() + hoursToSubtract);
+
+                // Format back to hh/mm/ss
+                let newHH = String(date.getHours()).padStart(2, "0");
+                let newMM = String(date.getMinutes()).padStart(2, "0");
+                let newSS = String(date.getSeconds()).padStart(2, "0");
+
+                return `${newHH - 12}:${newMM}:${newSS}`;
+            }
+
+            // Example usage
+            // console.log(subtractHours("15/30/45", 10)); // "05/30/45"
+
+            let btn = document.getElementById("btn");
+
+            btn.addEventListener("click", () => {
+                let time = document.getElementById("time").value;
+
+                let result = subtractHours(time, 510);
+
+                msg.style.display = "block"
+
+                op.innerText = result;
+            });
+        </script>
+    </body>
+</html>
